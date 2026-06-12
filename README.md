@@ -69,3 +69,28 @@ cyber-roi-calculator/
 - **Independent reductions.** Per-control reductions are computed against the same baseline ALE. Real-world controls overlap (MFA and IAM both reduce credential-attack risk), so summed portfolio reductions can exceed baseline ALE. The model is fit for relative prioritization, not absolute loss-prevention forecasting.
 - **Sourced defaults are illustrative.** Industry benchmarks shift year to year. Verify reduction percentages against current source publications before using this tool for vendor-facing decisions.
 - **No discounting.** Cumulative figures are nominal — no NPV / cost-of-capital adjustment.
+
+## Roadmap
+
+The caveats above are the v2 roadmap, in priority order:
+
+1. **Portfolio-level deduplication of risk reduction.** When MFA and IAM hardening both target credential attacks, the combined reduction is less than the sum. v2 introduces a control-to-attack-vector mapping and applies a multiplicative residual model (`residual = Π (1 − reduction_i)`) per vector, capped at empirically observed program ceilings.
+2. **NPV / IRR mode.** Optional toggle to apply a cost-of-capital discount to the 5-year cumulative reduction. Targets CFO-facing budget conversations where payback period alone is insufficient.
+3. **Decay curve recalibration triggers.** Per CRQ-F Phase 3, controls do not stay at their initial effectiveness. Add refresh triggers (staff turnover, technology change, exception accumulation) that prompt the user to re-baseline a specific control's decay curve.
+4. **Sensitivity grid.** Allow per-control reduction estimates to be expressed as a range (low / mid / high) and produce a sensitivity table on the output.
+
+---
+
+## Related artifacts in the portfolio
+
+- For **portfolio-level cyber risk exposure** (the ALE this tool reduces from), see [`cyber-risk-quantification`](https://github.com/rafatyazdani/cyber-risk-quantification) and [`CRQ-Dashboard`](https://github.com/rafatyazdani/CRQ-Dashboard).
+- For **issue-level prioritization** by ROSI (the same logic applied per finding instead of per control), see [`security-issues-prioritization`](https://github.com/rafatyazdani/security-issues-prioritization).
+- Methodology source: **CRQ-F Framework** Phase 2 — Control ROI Measurement.
+
+---
+
+**Built by Rafat Yazdani** — CPA · CISSP · CISA · CCSK · AWS Certified
+Security Strategy & Cyber Risk Quantification — Accenture Security
+
+> Methodology backbone: **CRQ-F Framework** (Cyber Risk Quantification — Financial).
+> Portfolio overview: [github.com/rafatyazdani](https://github.com/rafatyazdani) — Methodology · Quantification math · Consulting products · Governance & maturity · Operations · Board output.
